@@ -1,0 +1,250 @@
+/* Todo Widget CSS - Ayrı dosya yapısı */
+
+.todo-widget {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* WidgetContainer arka planını göstermek için zorunlu şeffaflık */
+.todo-widget {
+  background: transparent !important;
+}
+
+/* Başlık ve istatistikler */
+.todo-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.todo-widget__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.todo-widget__stats {
+  font-size: 0.75rem;
+  color: #6b7280;
+  background: rgba(107, 114, 128, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Yeni todo ekleme */
+.todo-widget__add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.todo-widget__input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background: white;
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+.todo-widget__input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.todo-widget__add-button {
+  padding: 8px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-widget__add-button:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.todo-widget__add-button:active {
+  transform: translateY(0);
+}
+
+/* Todo listesi */
+.todo-widget__list {
+  flex: 1;
+  overflow-y: auto;
+  space-y: 4px;
+}
+
+.todo-widget__empty {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+  padding: 32px 16px;
+  background: rgba(107, 114, 128, 0.05);
+  border-radius: 8px;
+  border: 2px dashed #d1d5db;
+}
+
+/* Todo item */
+.todo-widget__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.todo-widget__item:hover {
+  background: rgba(59, 130, 246, 0.05);
+  transform: translateX(2px);
+}
+
+.todo-widget__item:hover .todo-widget__delete-button {
+  opacity: 1;
+}
+
+.todo-widget__checkbox {
+  color: #9ca3af;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.todo-widget__checkbox:hover {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.todo-widget__checkbox--completed {
+  color: #10b981;
+}
+
+.todo-widget__text {
+  flex: 1;
+  font-size: 0.875rem;
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+.todo-widget__text--completed {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.todo-widget__delete-button {
+  opacity: 0;
+  color: #9ca3af;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.todo-widget__delete-button:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Alt bilgi */
+.todo-widget__footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Scrollbar stilleri */
+.todo-widget__list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todo-widget__list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.todo-widget__list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.todo-widget__list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Hover efektleri */
+.todo-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Responsive tasarım */
+@media (max-width: 300px) {
+  .todo-widget__add-form {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .todo-widget__item {
+    padding: 6px;
+  }
+  
+  .todo-widget__text {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Animasyonlar */
+.todo-widget__item {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todo-widget__text--completed {
+  animation: strikeThrough 0.3s ease-out;
+}
+
+@keyframes strikeThrough {
+  from {
+    text-decoration: none;
+  }
+  to {
+    text-decoration: line-through;
+  }
+}

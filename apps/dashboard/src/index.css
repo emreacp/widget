@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+@layer base {
+  html {
+    font-family: system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Widget-specific styles */
+@layer components {
+  .widget-drag-handle {
+    cursor: move;
+  }
+
+  .widget-drag-handle:active {
+    cursor: grabbing;
+  }
+
+  /* React RND override styles */
+  .react-resizable-handle {
+    @apply opacity-0 transition-opacity duration-200;
+  }
+
+  .react-resizable-handle-se {
+    @apply bottom-0 right-0 w-3 h-3 cursor-se-resize;
+  }
+
+  .react-resizable-handle-sw {
+    @apply bottom-0 left-0 w-3 h-3 cursor-sw-resize;
+  }
+
+  .react-resizable-handle-nw {
+    @apply top-0 left-0 w-3 h-3 cursor-nw-resize;
+  }
+
+  .react-resizable-handle-ne {
+    @apply top-0 right-0 w-3 h-3 cursor-ne-resize;
+  }
+
+  .react-resizable-handle-w {
+    @apply top-0 left-0 w-1 h-full cursor-w-resize;
+  }
+
+  .react-resizable-handle-e {
+    @apply top-0 right-0 w-1 h-full cursor-e-resize;
+  }
+
+  .react-resizable-handle-n {
+    @apply top-0 left-0 w-full h-1 cursor-n-resize;
+  }
+
+  .react-resizable-handle-s {
+    @apply bottom-0 left-0 w-full h-1 cursor-s-resize;
+  }
+
+  /* Show handles on hover */
+  .rnd:hover .react-resizable-handle {
+    @apply opacity-100;
+  }
+
+  /* Widget animations */
+  .widget-enter {
+    @apply opacity-0 scale-95;
+  }
+
+  .widget-enter-active {
+    @apply opacity-100 scale-100 transition-all duration-200;
+  }
+
+  .widget-exit {
+    @apply opacity-100 scale-100;
+  }
+
+  .widget-exit-active {
+    @apply opacity-0 scale-95 transition-all duration-200;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .drag-handle {
+    touch-action: none;
+  }
+
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
+  }
+}
